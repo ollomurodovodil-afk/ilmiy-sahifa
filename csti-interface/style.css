@@ -1,0 +1,416 @@
+const translations = {
+  uz: {
+    "form.short": "Matn juda qisqa.",
+    "meta.title": "Ilmiy-texnik axborot markazi",
+    "meta.description": "Ilmiy-texnik axborot, texnologiyalar va hamkorlik haqida.",
+    skip: "Asosiy mazmunga o‘tish",
+    "brand.aria": "Ilmiy axborot markazi — bosh sahifa",
+    "brand.name": "Ilmiy axborot<span>markazi</span>",
+    "language.group": "Tilni tanlang",
+    "menu.open": "Navigatsiya menyusini ochish",
+    "menu.close": "Navigatsiya menyusini yopish",
+    "navigation.label": "Asosiy navigatsiya",
+    "navigation.services": "Xizmatlar",
+    "navigation.process": "Ish tartibi",
+    "navigation.news": "Yangiliklar",
+    "navigation.faq": "Savol-javob",
+    "navigation.contact": "Bog‘lanish",
+    "hero.label": "Bosh sahifa kirish qismi",
+    "hero.eyebrow": "Ilm-fan va texnologiya haqida",
+    "hero.title": "Ilm nuri —<br>taraqqiyot <span>yo‘li.</span>",
+    "hero.description": "Izlanayotgan bilimni toping, uni anglang va amaliy g‘oyaga aylantiring.",
+    "hero.cta": "Savol yo‘llash",
+    "hero.services": "Xizmatlar bilan tanishing",
+    "sample.notice": "Mustaqil namuna loyiha. Rasmiy tashkilot sayti emas.",
+    "hero.visual": "G‘oya va axborot kesishgan nuqta",
+    "hero.index": "AXBOROT",
+    "hero.bottom": "Izlanishdan natijaga",
+    "hero.scroll": "Pastga aylantiring",
+    "services.eyebrow": "Faoliyat yo‘nalishlari",
+    "services.title": "Ma’lumotdan —<br><span class=\"heading-muted\">mazmunli yechim sari.</span>",
+    "services.intro": "Ilmiy izlanish va texnik yangiliklar bilan ishlashning turli bosqichlarida ko‘mak beruvchi yo‘nalishlar.",
+    "services.search.title": "Ilmiy axborot izlash",
+    "services.search.description": "Mavzu bo‘yicha manbalarni topish va kerakli ma’lumotlarni tartiblash.",
+    "services.analysis.title": "Texnologik tahlil",
+    "services.analysis.description": "Texnologiya yo‘nalishlari va yangiliklari haqida tushunarli sharhlar.",
+    "services.publications.title": "Nashr va ma’lumotlar",
+    "services.publications.description": "Ilmiy materiallar va ochiq axborot bilan tanishish uchun qulay muhit.",
+    "services.partnership.title": "Hamkorlik aloqalari",
+    "services.partnership.description": "Tadqiqotchilar va tashkilotlar o‘rtasida bilim almashishga ko‘mak.",
+    "services.disclaimer": "Xizmatlar ro‘yxati — namuna kontent, haqiqiy taklif yoki va’da emas.",
+    "process.eyebrow": "Izlanish yo‘li",
+    "process.title": "Uch qadamda maqsad sari",
+    "process.intro": "Savoldan aniq yo‘nalishgacha — izchil va sodda yo‘l.",
+    "process.step1.title": "Mavzuni belgilang",
+    "process.step1.description": "Qiziqtirgan savol yoki ilmiy-texnik yo‘nalishingizni aniqlang.",
+    "process.step2.title": "Fikringizni bayon eting",
+    "process.step2.description": "Savolingizni qisqa, aniq va tushunarli ifodalang.",
+    "process.step3.title": "Yo‘nalishni aniqlang",
+    "process.step3.description": "Mavzuingizga mos yo‘nalishni tanlab, izlanishni davom ettiring.",
+    "news.eyebrow": "Bilim ufqlari",
+    "news.title": "Ilm olami nafasi",
+    "news.disclaimer": "Barcha yozuvlar — namuna",
+    "news.topic.research": "TADQIQOT",
+    "news.topic.technology": "TEXNOLOGIYA",
+    "news.topic.partnership": "HAMKORLIK",
+    "news.sample": "Maqola",
+    "news.one.title": "Bilim xazinasiga to‘g‘ri yo‘l",
+    "news.one.description": "Ishonchli manbani tanlash — sifatli izlanishning ilk qadami.",
+    "news.two.title": "Texnologiyalar: ertangi kunga nazar",
+    "news.two.description": "Yangi texnik yechimlarni sodda va tushunarli tilda anglash.",
+    "news.three.title": "Hamfikrlikdan — yangi kashfiyotlar sari",
+    "news.three.description": "Tajriba va g‘oya almashinuvi izlanishga yangi nafas beradi.",
+    "news.ask": "Batafsil so‘rash",
+    "faq.eyebrow": "Savollaringiz bormi?",
+    "faq.title": "Savollarga<br><span>aniq javoblar.</span>",
+    "faq.intro": "Izlanishni boshlashda asqatadigan qisqa maslahatlar.",
+    "faq.more": "Yana savol berish",
+    "faq.one.question": "Ilmiy manbani qanday izlash kerak?",
+    "faq.one.answer": "Mavzuni aniqlang, kalit so‘zlarni tanlang va manba muallifi hamda sanasini tekshiring.",
+    "faq.two.question": "Qaysi yo‘nalishlar yoritiladi?",
+    "faq.two.answer": "Ilmiy axborot, texnologik tahlil, nashrlar va hamkorlik mavzulari.",
+    "faq.three.question": "Hamkorlik nimadan boshlanadi?",
+    "faq.three.answer": "Umumiy maqsadni belgilash va g‘oyani aniq bayon etishdan.",
+    "faq.four.question": "Savolimni qanday yo‘llayman?",
+    "faq.four.answer": "Quyidagi shaklni to‘ldiring. Hozircha u maydonlarni tekshiradi, xabar yubormaydi.",
+    "contact.eyebrow": "Aloqa uchun",
+    "contact.title": "Fikringiz<br><span>biz uchun qadrli.</span>",
+    "contact.intro": "Savol va takliflaringizni bayon eting.",
+    "contact.notice": "Shakl hozircha xabar yubormaydi va ma’lumot saqlamaydi.",
+    "form.name": "Ismingiz",
+    "form.name.placeholder": "Ism familiya",
+    "form.email": "Elektron pochta",
+    "form.email.placeholder": "siz@example.uz",
+    "form.topic": "Murojaat mavzusi",
+    "form.topic.placeholder": "Mavzuni tanlang",
+    "form.topic.other": "Boshqa savol",
+    "form.message": "Xabar",
+    "form.message.placeholder": "Savolingizni qisqacha yozing",
+    "form.hint": "Kamida 10 ta belgi kiriting.",
+    "form.submit": "Tekshirib ko‘rish",
+    "form.status": "Maydonlar to‘g‘ri to‘ldirildi. Xabar hozircha yuborilmaydi.",
+    "footer.top": "Yuqoriga",
+    "footer.copyright": "© 2026 · O‘quv loyihasi",
+    "footer.language": "O‘zbek, ingliz va rus tillarida",
+    "footer.brand.aria": "Sahifa boshiga qaytish"
+  },
+  en: {
+    "form.short": "The text is too short.",
+    "meta.title": "Science & Technology Information Center",
+    "meta.description": "Science and technology information and collaboration.",
+    skip: "Skip to main content",
+    "brand.aria": "Science information center — home",
+    "brand.name": "Science information<span>center</span>",
+    "language.group": "Choose a language",
+    "menu.open": "Open navigation menu",
+    "menu.close": "Close navigation menu",
+    "navigation.label": "Main navigation",
+    "navigation.services": "Services",
+    "navigation.process": "How it works",
+    "navigation.news": "News",
+    "navigation.faq": "FAQ",
+    "navigation.contact": "Contact",
+    "hero.label": "Landing page introduction",
+    "hero.eyebrow": "Science and technology",
+    "hero.title": "The light of science —<br>a path to <span>progress.</span>",
+    "hero.description": "A clear way to find and understand science and technology information, then turn it into practical ideas.",
+    "hero.cta": "Get in touch",
+    "hero.services": "Explore our services",
+    "sample.notice": "Independent demo project. Not an official organization website.",
+    "hero.visual": "Where ideas meet information",
+    "hero.index": "INSIGHT",
+    "hero.bottom": "From research to results",
+    "hero.scroll": "Scroll to explore",
+    "services.eyebrow": "What we do",
+    "services.title": "From information<br>to useful <span class=\"heading-muted\">solutions.</span>",
+    "services.intro": "Areas designed to support different stages of scientific research and keeping up with technical developments.",
+    "services.search.title": "Research information",
+    "services.search.description": "Find sources on a topic and organize the information that matters.",
+    "services.analysis.title": "Technology insights",
+    "services.analysis.description": "Clear overviews of technology fields and emerging developments.",
+    "services.publications.title": "Publications and data",
+    "services.publications.description": "A convenient way to explore scientific materials and open information.",
+    "services.partnership.title": "Research partnerships",
+    "services.partnership.description": "Support knowledge exchange between researchers and organizations.",
+    "services.disclaimer": "The services listed are demo content, not a real offer or promise.",
+    "process.eyebrow": "A simple process",
+    "process.title": "How does it work?",
+    "process.intro": "Three simple steps from a question to a direction to explore.",
+    "process.step1.title": "Choose a topic",
+    "process.step1.description": "Identify a question or a science and technology area that interests you.",
+    "process.step2.title": "Prepare your message",
+    "process.step2.description": "Describe your question briefly and clearly.",
+    "process.step3.title": "Choose what comes next",
+    "process.step3.description": "Choose the area that fits your topic and keep exploring.",
+    "news.eyebrow": "Stay curious",
+    "news.title": "Latest news",
+    "news.disclaimer": "All entries are examples",
+    "news.topic.research": "RESEARCH",
+    "news.topic.technology": "TECHNOLOGY",
+    "news.topic.partnership": "PARTNERSHIPS",
+    "news.sample": "Article",
+    "news.one.title": "Finding research sources: practical approaches",
+    "news.one.description": "A sample headline and short introduction about working with research information.",
+    "news.two.title": "A brief look at emerging technologies",
+    "news.two.description": "Sample content explaining technical developments in plain language.",
+    "news.three.title": "Growing research ideas through collaboration",
+    "news.three.description": "A sample news description about collaboration between specialists.",
+    "news.ask": "Ask for details",
+    "faq.eyebrow": "Questions?",
+    "faq.title": "Frequently asked<br><span>questions.</span>",
+    "faq.intro": "Short tips for starting your research.",
+    "faq.more": "Ask another question",
+    "faq.one.question": "How do I search for research sources?",
+    "faq.one.answer": "Define the topic, choose keywords, and check each source's author and date.",
+    "faq.two.question": "Which areas are covered?",
+    "faq.two.answer": "Research information, technology insights, publications and partnerships.",
+    "faq.three.question": "Where does collaboration start?",
+    "faq.three.answer": "With a shared goal and a clearly stated idea.",
+    "faq.four.question": "How do I send a question?",
+    "faq.four.answer": "Fill in the form below. For now it only checks the fields and sends nothing.",
+    "contact.eyebrow": "Get in touch",
+    "contact.title": "Have a question?<br><span>Write it down.</span>",
+    "contact.intro": "Share your questions and suggestions.",
+    "contact.notice": "The form does not send or store messages yet.",
+    "form.name": "Your name",
+    "form.name.placeholder": "First and last name",
+    "form.email": "Email address",
+    "form.email.placeholder": "you@example.com",
+    "form.topic": "Topic",
+    "form.topic.placeholder": "Choose a topic",
+    "form.topic.other": "Other question",
+    "form.message": "Message",
+    "form.message.placeholder": "Briefly describe your question",
+    "form.hint": "Enter at least 10 characters.",
+    "form.submit": "Check the form",
+    "form.status": "The fields are valid. This demo form does not send or store messages.",
+    "footer.top": "Back to top",
+    "footer.copyright": "© 2026 · Study project",
+    "footer.language": "Made in Uzbek, English and Russian",
+    "footer.brand.aria": "Back to the top of the page"
+  },
+  ru: {
+    "form.short": "Слишком короткий текст.",
+    "meta.title": "Центр научно-технической информации",
+    "meta.description": "Научно-техническая информация и сотрудничество.",
+    skip: "Перейти к основному содержимому",
+    "brand.aria": "Центр научной информации — главная",
+    "brand.name": "Научный информационный<span>центр</span>",
+    "language.group": "Выберите язык",
+    "menu.open": "Открыть меню навигации",
+    "menu.close": "Закрыть меню навигации",
+    "navigation.label": "Главная навигация",
+    "navigation.services": "Услуги",
+    "navigation.process": "Как это работает",
+    "navigation.news": "Новости",
+    "navigation.faq": "Вопросы и ответы",
+    "navigation.contact": "Связаться",
+    "hero.label": "Вступительный блок",
+    "hero.eyebrow": "Наука и технологии",
+    "hero.title": "Свет науки —<br>путь к <span>прогрессу.</span>",
+    "hero.description": "Понятный путь к поиску и осмыслению научно-технической информации и превращению её в практические идеи.",
+    "hero.cta": "Связаться",
+    "hero.services": "Наши направления",
+    "sample.notice": "Независимый демонстрационный проект. Не является официальным сайтом организации.",
+    "hero.visual": "На пересечении идей и информации",
+    "hero.index": "ЗНАНИЯ",
+    "hero.bottom": "От исследования к результату",
+    "hero.scroll": "Прокрутите вниз",
+    "services.eyebrow": "Чем мы занимаемся",
+    "services.title": "От информации<br>к полезным <span class=\"heading-muted\">решениям.</span>",
+    "services.intro": "Направления, помогающие на разных этапах научных исследований и знакомства с техническими новшествами.",
+    "services.search.title": "Поиск научной информации",
+    "services.search.description": "Поиск источников по теме и упорядочивание нужных сведений.",
+    "services.analysis.title": "Технологический обзор",
+    "services.analysis.description": "Понятные обзоры технологических направлений и новых разработок.",
+    "services.publications.title": "Публикации и данные",
+    "services.publications.description": "Удобный доступ к научным материалам и открытой информации.",
+    "services.partnership.title": "Научное сотрудничество",
+    "services.partnership.description": "Поддержка обмена знаниями между исследователями и организациями.",
+    "services.disclaimer": "Перечень услуг — демонстрационный материал, а не реальное предложение или обещание.",
+    "process.eyebrow": "Простой процесс",
+    "process.title": "Как это работает?",
+    "process.intro": "Три простых шага от вопроса к интересующему направлению.",
+    "process.step1.title": "Выберите тему",
+    "process.step1.description": "Определите интересующий вас вопрос или научно-техническое направление.",
+    "process.step2.title": "Подготовьте сообщение",
+    "process.step2.description": "Изложите вопрос кратко и ясно.",
+    "process.step3.title": "Выберите следующий шаг",
+    "process.step3.description": "Выберите подходящее направление и продолжайте поиск.",
+    "news.eyebrow": "Будьте в курсе",
+    "news.title": "Последние новости",
+    "news.disclaimer": "Все публикации — примеры",
+    "news.topic.research": "ИССЛЕДОВАНИЯ",
+    "news.topic.technology": "ТЕХНОЛОГИИ",
+    "news.topic.partnership": "СОТРУДНИЧЕСТВО",
+    "news.sample": "Статья",
+    "news.one.title": "Поиск научных источников: эффективные подходы",
+    "news.one.description": "Пример заголовка и краткого описания материала о работе с научной информацией.",
+    "news.two.title": "Краткий обзор новых технологий",
+    "news.two.description": "Пример текста, просто объясняющего технические новшества.",
+    "news.three.title": "Развитие научных идей через сотрудничество",
+    "news.three.description": "Пример новости о сотрудничестве специалистов.",
+    "news.ask": "Узнать подробнее",
+    "faq.eyebrow": "Остались вопросы?",
+    "faq.title": "Часто задаваемые<br><span>вопросы.</span>",
+    "faq.intro": "Краткие советы для начала исследования.",
+    "faq.more": "Задать другой вопрос",
+    "faq.one.question": "Как искать научные источники?",
+    "faq.one.answer": "Определите тему, подберите ключевые слова, проверьте автора и дату.",
+    "faq.two.question": "Какие направления освещаются?",
+    "faq.two.answer": "Научная информация, технологические обзоры, публикации и сотрудничество.",
+    "faq.three.question": "С чего начинается сотрудничество?",
+    "faq.three.answer": "С общей цели и ясно изложенной идеи.",
+    "faq.four.question": "Как отправить вопрос?",
+    "faq.four.answer": "Заполните форму ниже. Пока она только проверяет поля и ничего не отправляет.",
+    "contact.eyebrow": "Связаться с нами",
+    "contact.title": "Остался вопрос?<br><span>Напишите его.</span>",
+    "contact.intro": "Поделитесь вопросами и предложениями.",
+    "contact.notice": "Форма пока не отправляет и не сохраняет сообщения.",
+    "form.name": "Ваше имя",
+    "form.name.placeholder": "Имя и фамилия",
+    "form.email": "Электронная почта",
+    "form.email.placeholder": "you@example.com",
+    "form.topic": "Тема обращения",
+    "form.topic.placeholder": "Выберите тему",
+    "form.topic.other": "Другой вопрос",
+    "form.message": "Сообщение",
+    "form.message.placeholder": "Кратко опишите ваш вопрос",
+    "form.hint": "Введите не менее 10 символов.",
+    "form.submit": "Проверить поля",
+    "form.status": "Поля заполнены верно. Демоформа не отправляет и не сохраняет сообщения.",
+    "footer.top": "Наверх",
+    "footer.copyright": "© 2026 · Учебный проект",
+    "footer.language": "Версия на узбекском, английском и русском",
+    "footer.brand.aria": "Вернуться к началу страницы"
+  }
+};
+
+const languageButtons = Array.from(document.querySelectorAll("[data-language]"));
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-navigation");
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+
+const translatePage = (language) => {
+  const dictionary = translations[language];
+  if (!dictionary) return;
+
+  document.documentElement.lang = language;
+  try { localStorage.setItem("language", language); } catch {}
+  document.title = dictionary["meta.title"];
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const value = dictionary[element.dataset.i18n];
+    if (value !== undefined) element.textContent = value;
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nHtml];
+    if (value !== undefined) element.innerHTML = value;
+  });
+
+  document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nContent];
+    if (value !== undefined) element.setAttribute("content", value);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nPlaceholder];
+    if (value !== undefined) element.setAttribute("placeholder", value);
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nAria];
+    if (value !== undefined) element.setAttribute("aria-label", value);
+  });
+
+  document.querySelectorAll(".footer-brand").forEach((element) => {
+    element.setAttribute("aria-label", dictionary["footer.brand.aria"]);
+  });
+
+  if (menuToggle) {
+    const menuKey = menuToggle.getAttribute("aria-expanded") === "true" ? "menu.close" : "menu.open";
+    menuToggle.setAttribute("aria-label", dictionary[menuKey]);
+  }
+
+  languageButtons.forEach((button) => {
+    const isActive = button.dataset.language === language;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+
+  if (formStatus) formStatus.textContent = "";
+};
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => translatePage(button.dataset.language));
+});
+
+if (menuToggle && navigation) {
+  const closeMenu = () => {
+    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", translations[document.documentElement.lang]["menu.open"]);
+    navigation.classList.remove("is-open");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", translations[document.documentElement.lang][isOpen ? "menu.open" : "menu.close"]);
+    navigation.classList.toggle("is-open", !isOpen);
+  });
+
+  navigation.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !navigation.contains(event.target) && !menuToggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+    }
+  });
+}
+
+if (contactForm instanceof HTMLFormElement && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    // Faqat bo‘sh joylardan iborat matnni qabul qilmaymiz
+    for (const field of [contactForm.elements.namedItem("name"), contactForm.elements.namedItem("message")]) {
+      field.value = field.value.trim();
+      field.setCustomValidity(field.value.length < field.minLength ? translations[document.documentElement.lang]["form.short"] : "");
+    }
+    if (!contactForm.reportValidity()) return;
+    formStatus.textContent = translations[document.documentElement.lang]["form.status"];
+  });
+
+  contactForm.addEventListener("input", (event) => {
+    event.target.setCustomValidity("");
+    formStatus.textContent = "";
+  });
+
+  contactForm.addEventListener("change", () => {
+    formStatus.textContent = "";
+  });
+}
+
+try {
+  const saved = localStorage.getItem("language");
+  if (saved) translatePage(saved);
+} catch {}

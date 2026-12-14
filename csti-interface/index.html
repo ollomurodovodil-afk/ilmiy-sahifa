@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ilmiy-texnik axborot, texnologiyalar va hamkorlik haqida." data-i18n-content="meta.description">
+  <meta name="theme-color" content="#102544">
+  <title data-i18n="meta.title">Ilmiy-texnik axborot markazi</title>
+  <style>
+:root {
+  color-scheme: light;
+  --navy: #102544;
+  --navy-deep: #0a1a31;
+  --ink: #17243b;
+  --muted: #59677c;
+  --accent: #d9f36a;
+  --cyan: #66e4e6;
+  --paper: #fff;
+  --mist: #f3f5f2;
+  --line: #dfe4e1;
+  --shell: 1160px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.6; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #a8c83d; outline-offset: 3px; }
+.page-shell { width: min(var(--shell), calc(100% - 64px)); margin-inline: auto; }
+.skip-link { position: fixed; z-index: 20; top: 10px; left: 10px; padding: 10px 14px; transform: translateY(-160%); color: var(--navy); background: var(--accent); font-weight: 700; }
+.skip-link:focus { transform: translateY(0); }
+
+.site-header { position: sticky; z-index: 10; top: 0; color: #fff; background: var(--navy); }
+.header-inner { width: min(var(--shell), calc(100% - 64px)); min-height: 78px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; flex: 0 0 auto; }
+.brand-symbol { width: 39px; height: 39px; color: #fff; }
+.brand-name { display: flex; flex-direction: column; font-size: 14px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.brand-name span { color: #d5dce7; font-weight: 400; }
+.primary-navigation { display: flex; align-items: center; gap: clamp(17px, 2.4vw, 34px); }
+.primary-navigation a { color: #e7edf5; font-size: 12px; font-weight: 600; text-decoration: none; transition: color .16s ease; }
+.primary-navigation a:hover { color: var(--accent); }
+.primary-navigation .nav-cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; color: #fff; }
+.primary-navigation .nav-cta:hover { color: var(--navy); border-color: var(--accent); background: var(--accent); }
+.language-switcher { display: flex; flex: 0 0 auto; align-items: center; gap: 3px; padding: 3px; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; background: rgba(5,17,35,.28); }
+.language-option { min-width: 34px; min-height: 30px; padding: 0 7px; border: 0; border-radius: 2px; color: #dce5f1; background: transparent; font-size: 12px; font-weight: 750; letter-spacing: .04em; cursor: pointer; transition: color .16s ease, background-color .16s ease; }
+.language-option:hover { color: var(--accent); }
+.language-option.is-active { color: var(--navy-deep); background: var(--accent); }
+.menu-toggle { display: none; }
+
+.hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 86% 28%, rgba(31,130,165,.32), transparent 37%), linear-gradient(118deg, #102544 5%, #102c50 52%, #123a5a 100%); }
+.hero::before { position: absolute; inset: 0; content: ""; opacity: .38; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 52px 52px; mask-image: linear-gradient(90deg, #000, transparent 92%); pointer-events: none; }
+.hero::after { position: absolute; z-index: 0; top: -25%; right: -15%; width: min(72vw, 920px); aspect-ratio: 1; border-radius: 50%; content: ""; background: radial-gradient(circle, rgba(47,157,184,.18), rgba(92,102,192,.09) 40%, transparent 70%); filter: blur(12px); animation: ambient-drift 18s ease-in-out infinite alternate; pointer-events: none; }
+.hero-particles { position: absolute; z-index: 1; inset: 0; overflow: hidden; color: var(--cyan); pointer-events: none; }
+.particle { position: absolute; display: block; opacity: .63; }
+.particle-cross { top: 21%; left: 47%; color: var(--accent); font-size: 18px; font-weight: 300; animation: particle-float 8s ease-in-out infinite; }
+.particle-orbit { top: 27%; left: 74%; width: 15px; height: 15px; border: 1px solid rgba(102,228,230,.7); border-radius: 50%; box-shadow: 0 0 20px rgba(102,228,230,.24); animation: particle-float 9s ease-in-out infinite reverse; }
+.particle-star { top: 72%; left: 54%; color: var(--cyan); font-size: 13px; animation: particle-float 11s ease-in-out infinite; }
+.particle-dot { top: 63%; left: 92%; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 13px var(--accent); animation: particle-pulse 4s ease-in-out infinite; }
+.particle-cross-two { top: 78%; left: 82%; color: var(--cyan); font-size: 13px; animation-delay: -3s; }
+.particle-ring { top: 39%; left: 61%; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; animation: particle-pulse 5s ease-in-out infinite reverse; }
+.hero-grid { position: relative; z-index: 2; min-height: 545px; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; }
+.hero-copy { position: relative; z-index: 1; padding: 56px 0 62px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: #bfcde0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow-mark { width: 20px; height: 1px; background: var(--accent); }
+.hero h1 { margin: 0; font-size: clamp(46px, 6vw, 76px); font-weight: 650; line-height: .99; letter-spacing: -.055em; }
+.hero h1 span { color: var(--accent); }
+.hero-description { max-width: 470px; margin: 23px 0 27px; color: #d4dfed; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.65; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 23px; }
+.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 20px; padding: 0 19px; border: 1px solid transparent; border-radius: 3px; font-size: 13px; font-weight: 750; text-decoration: none; cursor: pointer; transition: background-color .16s ease, color .16s ease, transform .16s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-accent { color: var(--navy-deep); background: var(--accent); }
+.button-accent:hover { background: #e7ff88; }
+.quiet-link { display: inline-flex; align-items: center; gap: 10px; color: #e2e9f2; font-size: 12px; font-weight: 650; text-decoration: none; }
+.quiet-link:hover { color: var(--accent); }
+.sample-note { display: flex; align-items: center; gap: 9px; margin: 41px 0 0; color: #b4c1d3; font-size: 12px; }
+.sample-note span { color: var(--accent); }
+.hero-visual { position: relative; min-height: 435px; display: grid; place-items: center; }
+.science-art { display: block; width: min(100%, 520px); overflow: visible; filter: drop-shadow(0 0 22px rgba(45,157,184,.12)); }
+.orbit-ring-outer { stroke-dasharray: 4 9; animation: orbit-turn 50s linear infinite; transform-box: fill-box; transform-origin: center; }
+.orbit-ring-middle { stroke: rgba(102,228,230,.25); stroke-dasharray: 2 7; animation: orbit-turn 36s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+.orbit-ring-inner { animation: orbit-glow 5s ease-in-out infinite; }
+.orbit-ellipse-one { animation: orbit-turn 32s linear infinite; transform-box: fill-box; transform-origin: center; }
+.orbit-ellipse-two { stroke: rgba(102,228,230,.36); animation: orbit-turn 40s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+.orbit-node-one { transform-box: fill-box; transform-origin: center; animation: particle-pulse 3.8s ease-in-out infinite; }
+.orbit-node-two { transform-box: fill-box; transform-origin: center; animation: particle-pulse 4.7s ease-in-out infinite reverse; }
+.orbit-center { transform-box: fill-box; transform-origin: center; animation: particle-pulse 5.5s ease-in-out infinite; }
+.visual-caption { position: absolute; z-index: 1; top: 50px; right: 0; display: flex; align-items: center; gap: 8px; color: #d8e2ee; font-size: 12px; letter-spacing: .04em; }
+.caption-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.visual-index { position: absolute; right: 5px; bottom: 45px; display: flex; align-items: center; gap: 10px; color: #c3d0df; font-size: 12px; letter-spacing: .16em; }
+.visual-index span:first-child { color: var(--accent); font-size: 13px; }
+.index-rule { width: 35px; height: 1px; background: rgba(255,255,255,.4); }
+.hero-bottom { position: relative; z-index: 2; min-height: 49px; display: flex; align-items: center; gap: 18px; border-top: 1px solid rgba(255,255,255,.18); color: #b4c1d3; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+.hero-bottom-line { width: 40px; height: 1px; background: rgba(255,255,255,.4); }
+.hero-bottom a { margin-left: auto; color: #e4ebf3; text-decoration: none; }
+.hero-bottom a:hover { color: var(--accent); }
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-2%, 1%, 0) scale(.96); }
+  to { transform: translate3d(2%, -2%, 0) scale(1.05); }
+}
+@keyframes particle-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(8px, -15px, 0); }
+}
+@keyframes particle-pulse {
+  0%, 100% { opacity: .55; scale: .86; }
+  50% { opacity: 1; scale: 1.12; }
+}
+@keyframes orbit-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-glow {
+  0%, 100% { stroke: rgba(255,255,255,.28); }
+  50% { stroke: rgba(102,228,230,.67); }
+}
+
+.section { padding-block: 104px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+.eyebrow-dark { color: #647284; }
+.section-heading h2, .faq-intro h2, .contact-copy h2 { margin: 0; font-size: clamp(34px, 4.5vw, 54px); font-weight: 650; line-height: 1.08; letter-spacing: -.045em; }
+.heading-muted { color: #8994a1; }
+.section-intro { max-width: 365px; margin: 0 0 5px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.service-card { position: relative; min-height: 264px; padding: 25px 22px 27px 0; }
+.service-card + .service-card { padding-left: 22px; border-left: 1px solid var(--line); }
+.service-number { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.service-icon { width: 43px; height: 43px; display: grid; place-items: center; margin: 24px 0 18px; border-radius: 50%; color: var(--navy); background: #e9f0d7; }
+.service-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.service-card h3 { margin: 0 0 9px; font-size: 17px; line-height: 1.35; letter-spacing: -.02em; }
+.service-card p { max-width: 245px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.service-line { position: absolute; right: 22px; bottom: 0; left: 0; height: 2px; transform: scaleX(0); transform-origin: left; background: var(--accent); transition: transform .18s ease; }
+.service-card + .service-card .service-line { left: 22px; }
+.service-card:hover .service-line { transform: scaleX(1); }
+.content-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+
+.process-section { padding-block: 94px 102px; color: #fff; background: var(--navy); }
+.process-heading { margin-bottom: 47px; }
+.process-heading .section-intro { color: #c6d1df; }
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.process-step { position: relative; padding-right: 43px; }
+.step-number { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .09em; }
+.step-connector { position: absolute; top: 9px; right: 20px; left: 47px; height: 1px; background: rgba(255,255,255,.22); }
+.process-step:last-child .step-connector { display: none; }
+.process-step h3 { margin: 24px 0 8px; font-size: 20px; line-height: 1.35; }
+.process-step p { max-width: 300px; margin: 0; color: #c8d3e1; font-size: 14px; line-height: 1.7; }
+
+.news-section { background: var(--mist); }
+.sample-tag { margin-bottom: 7px; color: #536247; font-size: 12px; font-weight: 700; }
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+.news-card { min-width: 0; border: 1px solid #e1e5df; background: var(--paper); transition: transform .18s ease, box-shadow .18s ease; }
+.news-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16,37,68,.08); }
+.news-art { position: relative; height: 166px; overflow: hidden; background: var(--navy); }
+.news-art-one { background: radial-gradient(circle at 69% 39%, #d9f36a 0 7%, transparent 7.5%), linear-gradient(135deg, #142a4a, #436280); }
+.news-art-two { background: radial-gradient(circle at 38% 55%, rgba(217,243,106,.85) 0 5%, transparent 5.5%), linear-gradient(150deg, #284765, #102544 70%); }
+.news-art-three { background: radial-gradient(ellipse at 70% 33%, rgba(217,243,106,.8) 0 5%, transparent 5.5%), linear-gradient(125deg, #73819a, #1a3150 72%); }
+.news-art::before, .news-art::after { position: absolute; content: ""; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; }
+.news-art::before { width: 210px; height: 210px; top: -60px; right: -7px; }
+.news-art::after { width: 155px; height: 155px; top: -32px; right: 20px; }
+.art-label { position: absolute; z-index: 1; bottom: 15px; left: 17px; color: #e9eef5; font-size: 12px; font-weight: 700; letter-spacing: .15em; }
+.art-shape { position: absolute; top: 42px; right: 68px; width: 32px; height: 32px; border: 1px solid var(--accent); transform: rotate(45deg); }
+.news-art-two .art-shape { top: 52px; right: 92px; width: 21px; height: 21px; border-radius: 50%; }
+.news-art-three .art-shape { top: 34px; right: 51px; width: 44px; height: 44px; border-width: 2px; }
+.news-copy { padding: 20px 19px 22px; }
+.news-meta { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 12px; color: #667366; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.news-copy h3 { min-height: 50px; margin: 0 0 9px; font-size: 17px; line-height: 1.4; letter-spacing: -.02em; }
+.news-copy > p:not(.news-meta) { min-height: 62px; margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.news-link { display: inline-flex; align-items: center; gap: 9px; color: var(--navy); font-size: 12px; font-weight: 750; text-decoration: none; }
+.news-link:hover { color: #617900; }
+
+.faq-section { padding-block: 103px; }
+.faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+.faq-intro .eyebrow, .contact-copy .eyebrow { color: #667284; }
+.faq-intro h2 span, .contact-copy h2 span { color: #7b8795; }
+.faq-intro > p:not(.eyebrow) { max-width: 310px; margin: 20px 0; color: var(--muted); font-size: 13px; }
+.faq-intro .quiet-link { color: var(--navy); }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { position: relative; padding: 21px 38px 21px 0; font-size: 14px; font-weight: 700; line-height: 1.5; list-style: none; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { position: absolute; top: 18px; right: 2px; content: "+"; color: var(--navy); font-size: 21px; font-weight: 400; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { max-width: 620px; margin: -4px 35px 20px 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.contact-section { padding-block: 93px 100px; color: #fff; background: #eaf0d9; }
+.contact-layout { display: grid; grid-template-columns: .84fr 1.16fr; gap: 80px; align-items: start; }
+.contact-copy { color: var(--ink); }
+.contact-copy > p:not(.eyebrow) { max-width: 360px; margin: 20px 0; color: #4f5c50; font-size: 14px; }
+.contact-note { max-width: 360px; display: flex; align-items: flex-start; gap: 11px; margin-top: 30px; color: #4f5c50; font-size: 12px; line-height: 1.6; }
+.note-icon { width: 19px; height: 19px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #6c7d42; border-radius: 50%; color: #46582a; font-size: 12px; font-weight: 700; }
+.contact-form { padding: 28px; color: var(--ink); background: #fff; box-shadow: 0 14px 35px rgba(16,37,68,.08); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+.form-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 17px; }
+.form-field label { font-size: 12px; font-weight: 750; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #d5dcd8; border-radius: 2px; color: var(--ink); background: #fff; font-size: 13px; }
+.form-field textarea { min-height: 112px; resize: vertical; }
+.form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); opacity: 1; }
+.form-field select:invalid { color: var(--muted); }
+.field-hint { color: #687486; font-size: 12px; }
+.form-submit { min-width: 205px; border: 0; }
+.form-status { min-height: 22px; margin: 12px 0 0; color: #31491a; font-size: 12px; font-weight: 650; }
+
+.site-footer { color: #e2e8f0; background: var(--navy-deep); }
+.footer-top { min-height: 114px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.footer-brand .brand-symbol { width: 34px; height: 34px; }
+.footer-brand .brand-name { font-size: 12px; }
+.footer-disclaimer { margin: 0; color: #bdc8d6; font-size: 12px; }
+.back-to-top { display: inline-flex; align-items: center; gap: 10px; color: #e2e8f0; font-size: 12px; font-weight: 650; text-decoration: none; }
+.back-to-top:hover { color: var(--accent); }
+.footer-bottom { min-height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid rgba(255,255,255,.15); color: #b3c0d0; font-size: 12px; }
+
+@media (max-width: 900px) {
+  .page-shell, .header-inner { width: calc(100% - 48px); }
+  .header-inner { min-height: 72px; gap: 12px; }
+  .language-switcher { margin-left: auto; }
+  .menu-toggle { width: 42px; height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(255,255,255,.35); border-radius: 2px; color: #fff; background: transparent; cursor: pointer; }
+  .menu-toggle span { width: 18px; height: 1px; background: currentColor; transition: transform .16s ease; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .primary-navigation { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 24px 17px; background: var(--navy); box-shadow: 0 14px 25px rgba(4,15,32,.2); }
+  .primary-navigation.is-open { display: flex; flex-direction: column; }
+  .primary-navigation a { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; }
+  .primary-navigation .nav-cta { justify-content: space-between; margin-top: 7px; padding: 12px; border: 1px solid rgba(255,255,255,.35); }
+  .hero-grid { min-height: 500px; grid-template-columns: 1fr .8fr; }
+  .hero h1 { font-size: clamp(48px, 7vw, 66px); }
+  .hero-visual { min-height: 390px; margin-right: -70px; }
+  .visual-caption { right: 25px; }
+  .visual-index { right: 30px; }
+  .section { padding-block: 82px; }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card { min-height: 230px; padding: 22px 20px 25px 0; }
+  .service-card + .service-card { padding-left: 20px; }
+  .service-card:nth-child(3) { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+  .service-card:nth-child(4) { border-top: 1px solid var(--line); }
+  .service-card:nth-child(3) .service-line { left: 0; }
+  .process-section, .faq-section, .contact-section { padding-block: 78px; }
+  .news-grid { gap: 13px; }
+  .news-copy { padding: 17px 15px 19px; }
+  .news-copy h3 { font-size: 15px; }
+  .faq-layout, .contact-layout { grid-template-columns: 1fr 1.2fr; gap: 42px; }
+}
+
+@media (max-width: 600px) {
+  html { scroll-padding-top: 72px; }
+  .page-shell, .header-inner { width: calc(100% - 40px); }
+  .header-inner { min-height: 68px; display: grid; grid-template-columns: minmax(0, 1fr) max-content max-content; gap: 8px; }
+  .brand { min-width: 0; flex: 0 1 auto; gap: 7px; }
+  .brand-symbol { width: 33px; height: 33px; flex: 0 0 33px; }
+  .brand-name { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+  .language-switcher { gap: 0; margin: 0; padding: 2px; }
+  .language-option { min-width: 26px; min-height: 28px; padding-inline: 4px; font-size: 11px; }
+  .menu-toggle { width: 38px; height: 38px; flex: 0 0 auto; }
+  .hero-grid { min-height: 620px; display: block; }
+  .hero-copy { padding: 73px 0 20px; }
+  .hero h1 { font-size: clamp(46px, 12.5vw, 61px); }
+  .hero-description { max-width: 405px; margin: 20px 0 23px; font-size: 16px; }
+  .hero-actions { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .sample-note { max-width: 280px; margin-top: 26px; font-size: 12px; }
+  .hero-visual { position: absolute; right: -80px; bottom: 3px; width: 280px; min-height: 230px; opacity: .62; }
+  .science-art { width: 270px; }
+  .visual-caption, .visual-index { display: none; }
+  .hero-bottom { min-height: 44px; font-size: 12px; letter-spacing: .05em; }
+  .hero-bottom-line { width: 19px; }
+  .section { padding-block: 68px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 30px; }
+  .section-heading h2, .faq-intro h2, .contact-copy h2 { font-size: clamp(35px, 10vw, 46px); }
+  .section-intro { font-size: 13px; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card, .service-card + .service-card, .service-card:nth-child(3), .service-card:nth-child(4) { min-height: 0; padding: 20px 0 23px; border-top: 1px solid var(--line); border-left: 0; }
+  .service-card:first-child { border-top: 0; }
+  .service-icon { margin: 17px 0 13px; }
+  .service-card p { max-width: 340px; }
+  .service-line, .service-card + .service-card .service-line, .service-card:nth-child(3) .service-line { right: 0; left: 0; }
+  .process-section { padding-block: 68px; }
+  .process-heading { margin-bottom: 30px; }
+  .process-grid { grid-template-columns: 1fr; gap: 28px; }
+  .process-step { min-height: 116px; padding: 0 0 0 50px; }
+  .step-number { position: absolute; top: 0; left: 0; }
+  .step-connector { top: 26px; right: auto; bottom: -30px; left: 7px; width: 1px; height: auto; }
+  .process-step h3 { margin: 0 0 6px; font-size: 18px; }
+  .process-step p { font-size: 14px; }
+  .news-grid { grid-template-columns: 1fr; gap: 17px; }
+  .news-art { height: 155px; }
+  .news-copy h3, .news-copy > p:not(.news-meta) { min-height: 0; }
+  .news-copy h3 { font-size: 17px; }
+  .faq-section { padding-block: 68px; }
+  .faq-layout, .contact-layout { grid-template-columns: 1fr; gap: 32px; }
+  .faq-intro > p:not(.eyebrow) { margin-block: 14px; }
+  .faq-item summary { padding-block: 18px; font-size: 13px; }
+  .faq-item summary::after { top: 14px; }
+  .contact-section { padding-block: 68px; }
+  .contact-copy > p:not(.eyebrow) { margin-block: 15px; font-size: 13px; }
+  .contact-note { margin-top: 18px; }
+  .contact-form { padding: 20px 16px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .form-submit { width: 100%; }
+  .footer-top { min-height: 0; align-items: flex-start; flex-wrap: wrap; padding-block: 25px 18px; }
+  .footer-disclaimer { order: 3; width: 100%; }
+  .back-to-top { margin-left: auto; padding-top: 7px; }
+  .footer-bottom { min-height: 48px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+</style>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Asosiy mazmunga o‘tish</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Ilmiy axborot markazi — bosh sahifa" data-i18n-aria="brand.aria">
+        <svg class="brand-symbol" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="22" cy="22" rx="8" ry="18" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(35 22 22)"/>
+          <ellipse cx="22" cy="22" rx="18" ry="7" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-25 22 22)"/>
+          <circle cx="29" cy="13" r="3" fill="#d9f36a"/>
+        </svg>
+        <span class="brand-name" data-i18n-html="brand.name">Ilmiy axborot<span>markazi</span></span>
+      </a>
+
+      <div class="language-switcher" role="group" aria-label="Tilni tanlang" data-i18n-aria="language.group">
+        <button type="button" class="language-option is-active" data-language="uz" aria-pressed="true" lang="uz">UZ</button>
+        <button type="button" class="language-option" data-language="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" class="language-option" data-language="ru" aria-pressed="false" lang="ru">RU</button>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Navigatsiya menyusini ochish" data-i18n-aria="menu.open">
+        <span></span><span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Asosiy navigatsiya" data-i18n-aria="navigation.label">
+        <a href="#services" data-i18n="navigation.services">Xizmatlar</a>
+        <a href="#process" data-i18n="navigation.process">Ish tartibi</a>
+        <a href="#news" data-i18n="navigation.news">Yangiliklar</a>
+        <a href="#faq" data-i18n="navigation.faq">Savol-javob</a>
+        <a class="nav-cta" href="#contact"><span data-i18n="navigation.contact">Bog‘lanish</span> <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-i18n-aria="hero.label">
+      <div class="hero-particles" aria-hidden="true">
+        <span class="particle particle-cross">+</span>
+        <span class="particle particle-orbit"></span>
+        <span class="particle particle-star">✳</span>
+        <span class="particle particle-dot"></span>
+        <span class="particle particle-cross particle-cross-two">+</span>
+        <span class="particle particle-ring"></span>
+      </div>
+      <div class="hero-grid page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> <span data-i18n="hero.eyebrow">Ilm-fan va texnologiya haqida</span></p>
+          <h1 id="hero-title" data-i18n-html="hero.title">Ilm nuri —<br>taraqqiyot <span>yo‘li.</span></h1>
+          <p class="hero-description" data-i18n="hero.description">Izlanayotgan bilimni toping, uni anglang va amaliy g‘oyaga aylantiring.</p>
+          <div class="hero-actions">
+            <a class="button button-accent" href="#contact"><span data-i18n="hero.cta">Savol yo‘llash</span> <span aria-hidden="true">↗</span></a>
+            <a class="quiet-link" href="#services"><span data-i18n="hero.services">Xizmatlar bilan tanishing</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-caption"><span class="caption-dot"></span> <span data-i18n="hero.visual">G‘oya va axborot kesishgan nuqta</span></div>
+          <svg class="science-art" viewBox="0 0 560 480" fill="none">
+            <circle class="orbit-ring orbit-ring-outer" cx="294" cy="240" r="164" stroke="rgba(255,255,255,.2)"/>
+            <circle class="orbit-ring orbit-ring-middle" cx="294" cy="240" r="120" stroke="rgba(255,255,255,.22)"/>
+            <circle class="orbit-ring orbit-ring-inner" cx="294" cy="240" r="74" stroke="rgba(255,255,255,.28)"/>
+            <g transform="rotate(-32 294 240)"><ellipse class="orbit-ellipse orbit-ellipse-one" cx="294" cy="240" rx="164" ry="58" stroke="rgba(255,255,255,.33)"/></g>
+            <g transform="rotate(47 294 240)"><ellipse class="orbit-ellipse orbit-ellipse-two" cx="294" cy="240" rx="164" ry="58" stroke="rgba(255,255,255,.24)"/></g>
+            <path d="M130 240h328M294 76v328" stroke="rgba(255,255,255,.14)"/>
+            <circle class="orbit-node orbit-node-one" cx="405" cy="135" r="11" fill="#d9f36a"/>
+            <circle class="orbit-node orbit-node-two" cx="205" cy="322" r="7" fill="#d9f36a"/>
+            <circle class="orbit-center" cx="294" cy="240" r="13" fill="#fff"/>
+            <path d="M406 135l53-33M205 322l-45 33" stroke="#d9f36a" stroke-width="1.5"/>
+            <circle cx="463" cy="99" r="3" fill="#d9f36a"/>
+            <circle cx="155" cy="357" r="3" fill="#d9f36a"/>
+          </svg>
+          <div class="visual-index"><span>01</span><span class="index-rule"></span><span data-i18n="hero.index">AXBOROT</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom page-shell"><span data-i18n="hero.bottom">Izlanishdan natijaga</span><span class="hero-bottom-line"></span><a href="#services"><span data-i18n="hero.scroll">Pastga aylantiring</span> <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-dark" data-i18n="services.eyebrow">Faoliyat yo‘nalishlari</p><h2 id="services-title" data-i18n-html="services.title">Ma’lumotdan —<br><span class="heading-muted">mazmunli yechim sari.</span></h2></div>
+          <p class="section-intro" data-i18n="services.intro">Ilmiy izlanish va texnik yangiliklar bilan ishlashning turli bosqichlarida ko‘mak beruvchi yo‘nalishlar.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7M10 14h8M14 10v8"/></svg></div>
+            <h3 data-i18n="services.search.title">Ilmiy axborot izlash</h3>
+            <p data-i18n="services.search.description">Mavzu bo‘yicha manbalarni topish va kerakli ma’lumotlarni tartiblash.</p>
+            <span class="service-line"></span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4v5M16 23v5M4 16h5M23 16h5M7.5 7.5l3.6 3.6m9.8 9.8 3.6 3.6m0-17-3.6 3.6m-9.8 9.8-3.6 3.6"/><circle cx="16" cy="16" r="6"/></svg></div>
+            <h3 data-i18n="services.analysis.title">Texnologik tahlil</h3>
+            <p data-i18n="services.analysis.description">Texnologiya yo‘nalishlari va yangiliklari haqida tushunarli sharhlar.</p>
+            <span class="service-line"></span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 5h13l5 5v17H7zM20 5v6h6M11 16h10M11 20h10M11 24h7"/></svg></div>
+            <h3 data-i18n="services.publications.title">Nashr va ma’lumotlar</h3>
+            <p data-i18n="services.publications.description">Ilmiy materiallar va ochiq axborot bilan tanishish uchun qulay muhit.</p>
+            <span class="service-line"></span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="10" cy="11" r="4"/><circle cx="22" cy="11" r="4"/><path d="M3 26c0-5 3-8 7-8s7 3 7 8m-1 0c0-5 3-8 7-8s7 3 7 8"/></svg></div>
+            <h3 data-i18n="services.partnership.title">Hamkorlik aloqalari</h3>
+            <p data-i18n="services.partnership.description">Tadqiqotchilar va tashkilotlar o‘rtasida bilim almashishga ko‘mak.</p>
+            <span class="service-line"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" id="process" aria-labelledby="process-title">
+      <div class="page-shell">
+        <div class="section-heading process-heading">
+          <div><p class="eyebrow" data-i18n="process.eyebrow">Izlanish yo‘li</p><h2 id="process-title" data-i18n="process.title">Uch qadamda maqsad sari</h2></div>
+          <p class="section-intro" data-i18n="process.intro">Savoldan aniq yo‘nalishgacha — izchil va sodda yo‘l.</p>
+        </div>
+        <ol class="process-grid">
+          <li class="process-step"><span class="step-number">01</span><div class="step-connector" aria-hidden="true"></div><h3 data-i18n="process.step1.title">Mavzuni belgilang</h3><p data-i18n="process.step1.description">Qiziqtirgan savol yoki ilmiy-texnik yo‘nalishingizni aniqlang.</p></li>
+          <li class="process-step"><span class="step-number">02</span><div class="step-connector" aria-hidden="true"></div><h3 data-i18n="process.step2.title">Fikringizni bayon eting</h3><p data-i18n="process.step2.description">Savolingizni qisqa, aniq va tushunarli ifodalang.</p></li>
+          <li class="process-step"><span class="step-number">03</span><div class="step-connector" aria-hidden="true"></div><h3 data-i18n="process.step3.title">Yo‘nalishni aniqlang</h3><p data-i18n="process.step3.description">Mavzuingizga mos yo‘nalishni tanlab, izlanishni davom ettiring.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section news-section" id="news" aria-labelledby="news-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-dark" data-i18n="news.eyebrow">Bilim ufqlari</p><h2 id="news-title" data-i18n="news.title">Ilm olami nafasi</h2></div>
+        </div>
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-art news-art-one" aria-hidden="true"><span class="art-label" data-i18n="news.topic.research">TADQIQOT</span><span class="art-shape"></span></div>
+            <div class="news-copy"><p class="news-meta"><span data-i18n="news.sample">Maqola</span><span>01</span></p><h3 data-i18n="news.one.title">Bilim xazinasiga to‘g‘ri yo‘l</h3><p data-i18n="news.one.description">Ishonchli manbani tanlash — sifatli izlanishning ilk qadami.</p><a href="#contact" class="news-link"><span data-i18n="news.ask">Batafsil so‘rash</span> <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="news-card">
+            <div class="news-art news-art-two" aria-hidden="true"><span class="art-label" data-i18n="news.topic.technology">TEXNOLOGIYA</span><span class="art-shape"></span></div>
+            <div class="news-copy"><p class="news-meta"><span data-i18n="news.sample">Maqola</span><span>02</span></p><h3 data-i18n="news.two.title">Texnologiyalar: ertangi kunga nazar</h3><p data-i18n="news.two.description">Yangi texnik yechimlarni sodda va tushunarli tilda anglash.</p><a href="#contact" class="news-link"><span data-i18n="news.ask">Batafsil so‘rash</span> <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="news-card">
+            <div class="news-art news-art-three" aria-hidden="true"><span class="art-label" data-i18n="news.topic.partnership">HAMKORLIK</span><span class="art-shape"></span></div>
+            <div class="news-copy"><p class="news-meta"><span data-i18n="news.sample">Maqola</span><span>03</span></p><h3 data-i18n="news.three.title">Hamfikrlikdan — yangi kashfiyotlar sari</h3><p data-i18n="news.three.description">Tajriba va g‘oya almashinuvi izlanishga yangi nafas beradi.</p><a href="#contact" class="news-link"><span data-i18n="news.ask">Batafsil so‘rash</span> <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="page-shell faq-layout">
+        <div class="faq-intro"><p class="eyebrow" data-i18n="faq.eyebrow">Savollaringiz bormi?</p><h2 id="faq-title" data-i18n-html="faq.title">Savollarga<br><span>aniq javoblar.</span></h2><p data-i18n="faq.intro">Izlanishni boshlashda asqatadigan qisqa maslahatlar.</p><a class="quiet-link" href="#contact"><span data-i18n="faq.more">Yana savol berish</span> <span aria-hidden="true">↗</span></a></div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq.one.question">Ilmiy manbani qanday izlash kerak?</summary>
+            <p data-i18n="faq.one.answer">Mavzuni aniqlang, kalit so‘zlarni tanlang va manba muallifi hamda sanasini tekshiring.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.two.question">Qaysi yo‘nalishlar yoritiladi?</summary>
+            <p data-i18n="faq.two.answer">Ilmiy axborot, texnologik tahlil, nashrlar va hamkorlik mavzulari.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.three.question">Hamkorlik nimadan boshlanadi?</summary>
+            <p data-i18n="faq.three.answer">Umumiy maqsadni belgilash va g‘oyani aniq bayon etishdan.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.four.question">Savolimni qanday yo‘llayman?</summary>
+            <p data-i18n="faq.four.answer">Quyidagi shaklni to‘ldiring. Hozircha u maydonlarni tekshiradi, xabar yubormaydi.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="page-shell contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Aloqa uchun</p>
+          <h2 id="contact-title" data-i18n-html="contact.title">Fikringiz<br><span>biz uchun qadrli.</span></h2>
+          <p data-i18n="contact.intro">Savol va takliflaringizni bayon eting.</p>
+          <div class="contact-note"><span class="note-icon" aria-hidden="true">i</span><span data-i18n="contact.notice">Shakl hozircha xabar yubormaydi va ma’lumot saqlamaydi.</span></div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="full-name" data-i18n="form.name">Ismingiz</label>
+              <input id="full-name" name="name" type="text" autocomplete="name" placeholder="Ism familiya" data-i18n-placeholder="form.name.placeholder" minlength="2" maxlength="80" required>
+            </div>
+            <div class="form-field">
+              <label for="email" data-i18n="form.email">Elektron pochta</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="siz@example.uz" data-i18n-placeholder="form.email.placeholder" maxlength="120" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="topic" data-i18n="form.topic">Murojaat mavzusi</label>
+            <select id="topic" name="topic" required>
+              <option value="" selected disabled data-i18n="form.topic.placeholder">Mavzuni tanlang</option>
+              <option value="axborot" data-i18n="services.search.title">Ilmiy axborot izlash</option>
+              <option value="texnologiya" data-i18n="services.analysis.title">Texnologik tahlil</option>
+              <option value="hamkorlik" data-i18n="services.partnership.title">Hamkorlik aloqalari</option>
+              <option value="boshqa" data-i18n="form.topic.other">Boshqa savol</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="message" data-i18n="form.message">Xabar</label>
+            <textarea id="message" name="message" rows="4" placeholder="Savolingizni qisqacha yozing" data-i18n-placeholder="form.message.placeholder" minlength="10" maxlength="1000" required></textarea>
+            <span class="field-hint" data-i18n="form.hint">Kamida 10 ta belgi kiriting.</span>
+          </div>
+          <button class="button button-accent form-submit" type="submit"><span data-i18n="form.submit">Tekshirib ko‘rish</span> <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-top">
+      <a class="brand footer-brand" href="#top" aria-label="Sahifa boshiga qaytish" data-i18n-aria="footer.brand.aria">
+        <svg class="brand-symbol" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="22" cy="22" rx="8" ry="18" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(35 22 22)"/><ellipse cx="22" cy="22" rx="18" ry="7" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-25 22 22)"/><circle cx="29" cy="13" r="3" fill="#d9f36a"/></svg>
+        <span class="brand-name" data-i18n-html="brand.name">Ilmiy axborot<span>markazi</span></span>
+      </a>
+      <p class="footer-disclaimer" data-i18n="sample.notice">Mustaqil namuna loyiha. Rasmiy tashkilot sayti emas.</p>
+      <a class="back-to-top" href="#top"><span data-i18n="footer.top">Yuqoriga</span> <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="page-shell footer-bottom"><span data-i18n="footer.copyright">© 2026 · O‘quv loyihasi</span><span data-i18n="footer.language">O‘zbek, ingliz va rus tillarida</span></div>
+  </footer>
+<script>
+const translations = {
+  uz: {
+    "form.short": "Matn juda qisqa.",
+    "meta.title": "Ilmiy-texnik axborot markazi",
+    "meta.description": "Ilmiy-texnik axborot, texnologiyalar va hamkorlik haqida.",
+    skip: "Asosiy mazmunga o‘tish",
+    "brand.aria": "Ilmiy axborot markazi — bosh sahifa",
+    "brand.name": "Ilmiy axborot<span>markazi</span>",
+    "language.group": "Tilni tanlang",
+    "menu.open": "Navigatsiya menyusini ochish",
+    "menu.close": "Navigatsiya menyusini yopish",
+    "navigation.label": "Asosiy navigatsiya",
+    "navigation.services": "Xizmatlar",
+    "navigation.process": "Ish tartibi",
+    "navigation.news": "Yangiliklar",
+    "navigation.faq": "Savol-javob",
+    "navigation.contact": "Bog‘lanish",
+    "hero.label": "Bosh sahifa kirish qismi",
+    "hero.eyebrow": "Ilm-fan va texnologiya haqida",
+    "hero.title": "Ilm nuri —<br>taraqqiyot <span>yo‘li.</span>",
+    "hero.description": "Izlanayotgan bilimni toping, uni anglang va amaliy g‘oyaga aylantiring.",
+    "hero.cta": "Savol yo‘llash",
+    "hero.services": "Xizmatlar bilan tanishing",
+    "sample.notice": "Mustaqil namuna loyiha. Rasmiy tashkilot sayti emas.",
+    "hero.visual": "G‘oya va axborot kesishgan nuqta",
+    "hero.index": "AXBOROT",
+    "hero.bottom": "Izlanishdan natijaga",
+    "hero.scroll": "Pastga aylantiring",
+    "services.eyebrow": "Faoliyat yo‘nalishlari",
+    "services.title": "Ma’lumotdan —<br><span class=\"heading-muted\">mazmunli yechim sari.</span>",
+    "services.intro": "Ilmiy izlanish va texnik yangiliklar bilan ishlashning turli bosqichlarida ko‘mak beruvchi yo‘nalishlar.",
+    "services.search.title": "Ilmiy axborot izlash",
+    "services.search.description": "Mavzu bo‘yicha manbalarni topish va kerakli ma’lumotlarni tartiblash.",
+    "services.analysis.title": "Texnologik tahlil",
+    "services.analysis.description": "Texnologiya yo‘nalishlari va yangiliklari haqida tushunarli sharhlar.",
+    "services.publications.title": "Nashr va ma’lumotlar",
+    "services.publications.description": "Ilmiy materiallar va ochiq axborot bilan tanishish uchun qulay muhit.",
+    "services.partnership.title": "Hamkorlik aloqalari",
+    "services.partnership.description": "Tadqiqotchilar va tashkilotlar o‘rtasida bilim almashishga ko‘mak.",
+    "services.disclaimer": "Xizmatlar ro‘yxati — namuna kontent, haqiqiy taklif yoki va’da emas.",
+    "process.eyebrow": "Izlanish yo‘li",
+    "process.title": "Uch qadamda maqsad sari",
+    "process.intro": "Savoldan aniq yo‘nalishgacha — izchil va sodda yo‘l.",
+    "process.step1.title": "Mavzuni belgilang",
+    "process.step1.description": "Qiziqtirgan savol yoki ilmiy-texnik yo‘nalishingizni aniqlang.",
+    "process.step2.title": "Fikringizni bayon eting",
+    "process.step2.description": "Savolingizni qisqa, aniq va tushunarli ifodalang.",
+    "process.step3.title": "Yo‘nalishni aniqlang",
+    "process.step3.description": "Mavzuingizga mos yo‘nalishni tanlab, izlanishni davom ettiring.",
+    "news.eyebrow": "Bilim ufqlari",
+    "news.title": "Ilm olami nafasi",
+    "news.disclaimer": "Barcha yozuvlar — namuna",
+    "news.topic.research": "TADQIQOT",
+    "news.topic.technology": "TEXNOLOGIYA",
+    "news.topic.partnership": "HAMKORLIK",
+    "news.sample": "Maqola",
+    "news.one.title": "Bilim xazinasiga to‘g‘ri yo‘l",
+    "news.one.description": "Ishonchli manbani tanlash — sifatli izlanishning ilk qadami.",
+    "news.two.title": "Texnologiyalar: ertangi kunga nazar",
+    "news.two.description": "Yangi texnik yechimlarni sodda va tushunarli tilda anglash.",
+    "news.three.title": "Hamfikrlikdan — yangi kashfiyotlar sari",
+    "news.three.description": "Tajriba va g‘oya almashinuvi izlanishga yangi nafas beradi.",
+    "news.ask": "Batafsil so‘rash",
+    "faq.eyebrow": "Savollaringiz bormi?",
+    "faq.title": "Savollarga<br><span>aniq javoblar.</span>",
+    "faq.intro": "Izlanishni boshlashda asqatadigan qisqa maslahatlar.",
+    "faq.more": "Yana savol berish",
+    "faq.one.question": "Ilmiy manbani qanday izlash kerak?",
+    "faq.one.answer": "Mavzuni aniqlang, kalit so‘zlarni tanlang va manba muallifi hamda sanasini tekshiring.",
+    "faq.two.question": "Qaysi yo‘nalishlar yoritiladi?",
+    "faq.two.answer": "Ilmiy axborot, texnologik tahlil, nashrlar va hamkorlik mavzulari.",
+    "faq.three.question": "Hamkorlik nimadan boshlanadi?",
+    "faq.three.answer": "Umumiy maqsadni belgilash va g‘oyani aniq bayon etishdan.",
+    "faq.four.question": "Savolimni qanday yo‘llayman?",
+    "faq.four.answer": "Quyidagi shaklni to‘ldiring. Hozircha u maydonlarni tekshiradi, xabar yubormaydi.",
+    "contact.eyebrow": "Aloqa uchun",
+    "contact.title": "Fikringiz<br><span>biz uchun qadrli.</span>",
+    "contact.intro": "Savol va takliflaringizni bayon eting.",
+    "contact.notice": "Shakl hozircha xabar yubormaydi va ma’lumot saqlamaydi.",
+    "form.name": "Ismingiz",
+    "form.name.placeholder": "Ism familiya",
+    "form.email": "Elektron pochta",
+    "form.email.placeholder": "siz@example.uz",
+    "form.topic": "Murojaat mavzusi",
+    "form.topic.placeholder": "Mavzuni tanlang",
+    "form.topic.other": "Boshqa savol",
+    "form.message": "Xabar",
+    "form.message.placeholder": "Savolingizni qisqacha yozing",
+    "form.hint": "Kamida 10 ta belgi kiriting.",
+    "form.submit": "Tekshirib ko‘rish",
+    "form.status": "Maydonlar to‘g‘ri to‘ldirildi. Xabar hozircha yuborilmaydi.",
+    "footer.top": "Yuqoriga",
+    "footer.copyright": "© 2026 · O‘quv loyihasi",
+    "footer.language": "O‘zbek, ingliz va rus tillarida",
+    "footer.brand.aria": "Sahifa boshiga qaytish"
+  },
+  en: {
+    "form.short": "The text is too short.",
+    "meta.title": "Science & Technology Information Center",
+    "meta.description": "Science and technology information and collaboration.",
+    skip: "Skip to main content",
+    "brand.aria": "Science information center — home",
+    "brand.name": "Science information<span>center</span>",
+    "language.group": "Choose a language",
+    "menu.open": "Open navigation menu",
+    "menu.close": "Close navigation menu",
+    "navigation.label": "Main navigation",
+    "navigation.services": "Services",
+    "navigation.process": "How it works",
+    "navigation.news": "News",
+    "navigation.faq": "FAQ",
+    "navigation.contact": "Contact",
+    "hero.label": "Landing page introduction",
+    "hero.eyebrow": "Science and technology",
+    "hero.title": "The light of science —<br>a path to <span>progress.</span>",
+    "hero.description": "A clear way to find and understand science and technology information, then turn it into practical ideas.",
+    "hero.cta": "Get in touch",
+    "hero.services": "Explore our services",
+    "sample.notice": "Independent demo project. Not an official organization website.",
+    "hero.visual": "Where ideas meet information",
+    "hero.index": "INSIGHT",
+    "hero.bottom": "From research to results",
+    "hero.scroll": "Scroll to explore",
+    "services.eyebrow": "What we do",
+    "services.title": "From information<br>to useful <span class=\"heading-muted\">solutions.</span>",
+    "services.intro": "Areas designed to support different stages of scientific research and keeping up with technical developments.",
+    "services.search.title": "Research information",
+    "services.search.description": "Find sources on a topic and organize the information that matters.",
+    "services.analysis.title": "Technology insights",
+    "services.analysis.description": "Clear overviews of technology fields and emerging developments.",
+    "services.publications.title": "Publications and data",
+    "services.publications.description": "A convenient way to explore scientific materials and open information.",
+    "services.partnership.title": "Research partnerships",
+    "services.partnership.description": "Support knowledge exchange between researchers and organizations.",
+    "services.disclaimer": "The services listed are demo content, not a real offer or promise.",
+    "process.eyebrow": "A simple process",
+    "process.title": "How does it work?",
+    "process.intro": "Three simple steps from a question to a direction to explore.",
+    "process.step1.title": "Choose a topic",
+    "process.step1.description": "Identify a question or a science and technology area that interests you.",
+    "process.step2.title": "Prepare your message",
+    "process.step2.description": "Describe your question briefly and clearly.",
+    "process.step3.title": "Choose what comes next",
+    "process.step3.description": "Choose the area that fits your topic and keep exploring.",
+    "news.eyebrow": "Stay curious",
+    "news.title": "Latest news",
+    "news.disclaimer": "All entries are examples",
+    "news.topic.research": "RESEARCH",
+    "news.topic.technology": "TECHNOLOGY",
+    "news.topic.partnership": "PARTNERSHIPS",
+    "news.sample": "Article",
+    "news.one.title": "Finding research sources: practical approaches",
+    "news.one.description": "A sample headline and short introduction about working with research information.",
+    "news.two.title": "A brief look at emerging technologies",
+    "news.two.description": "Sample content explaining technical developments in plain language.",
+    "news.three.title": "Growing research ideas through collaboration",
+    "news.three.description": "A sample news description about collaboration between specialists.",
+    "news.ask": "Ask for details",
+    "faq.eyebrow": "Questions?",
+    "faq.title": "Frequently asked<br><span>questions.</span>",
+    "faq.intro": "Short tips for starting your research.",
+    "faq.more": "Ask another question",
+    "faq.one.question": "How do I search for research sources?",
+    "faq.one.answer": "Define the topic, choose keywords, and check each source's author and date.",
+    "faq.two.question": "Which areas are covered?",
+    "faq.two.answer": "Research information, technology insights, publications and partnerships.",
+    "faq.three.question": "Where does collaboration start?",
+    "faq.three.answer": "With a shared goal and a clearly stated idea.",
+    "faq.four.question": "How do I send a question?",
+    "faq.four.answer": "Fill in the form below. For now it only checks the fields and sends nothing.",
+    "contact.eyebrow": "Get in touch",
+    "contact.title": "Have a question?<br><span>Write it down.</span>",
+    "contact.intro": "Share your questions and suggestions.",
+    "contact.notice": "The form does not send or store messages yet.",
+    "form.name": "Your name",
+    "form.name.placeholder": "First and last name",
+    "form.email": "Email address",
+    "form.email.placeholder": "you@example.com",
+    "form.topic": "Topic",
+    "form.topic.placeholder": "Choose a topic",
+    "form.topic.other": "Other question",
+    "form.message": "Message",
+    "form.message.placeholder": "Briefly describe your question",
+    "form.hint": "Enter at least 10 characters.",
+    "form.submit": "Check the form",
+    "form.status": "The fields are valid. This demo form does not send or store messages.",
+    "footer.top": "Back to top",
+    "footer.copyright": "© 2026 · Study project",
+    "footer.language": "Made in Uzbek, English and Russian",
+    "footer.brand.aria": "Back to the top of the page"
+  },
+  ru: {
+    "form.short": "Слишком короткий текст.",
+    "meta.title": "Центр научно-технической информации",
+    "meta.description": "Научно-техническая информация и сотрудничество.",
+    skip: "Перейти к основному содержимому",
+    "brand.aria": "Центр научной информации — главная",
+    "brand.name": "Научный информационный<span>центр</span>",
+    "language.group": "Выберите язык",
+    "menu.open": "Открыть меню навигации",
+    "menu.close": "Закрыть меню навигации",
+    "navigation.label": "Главная навигация",
+    "navigation.services": "Услуги",
+    "navigation.process": "Как это работает",
+    "navigation.news": "Новости",
+    "navigation.faq": "Вопросы и ответы",
+    "navigation.contact": "Связаться",
+    "hero.label": "Вступительный блок",
+    "hero.eyebrow": "Наука и технологии",
+    "hero.title": "Свет науки —<br>путь к <span>прогрессу.</span>",
+    "hero.description": "Понятный путь к поиску и осмыслению научно-технической информации и превращению её в практические идеи.",
+    "hero.cta": "Связаться",
+    "hero.services": "Наши направления",
+    "sample.notice": "Независимый демонстрационный проект. Не является официальным сайтом организации.",
+    "hero.visual": "На пересечении идей и информации",
+    "hero.index": "ЗНАНИЯ",
+    "hero.bottom": "От исследования к результату",
+    "hero.scroll": "Прокрутите вниз",
+    "services.eyebrow": "Чем мы занимаемся",
+    "services.title": "От информации<br>к полезным <span class=\"heading-muted\">решениям.</span>",
+    "services.intro": "Направления, помогающие на разных этапах научных исследований и знакомства с техническими новшествами.",
+    "services.search.title": "Поиск научной информации",
+    "services.search.description": "Поиск источников по теме и упорядочивание нужных сведений.",
+    "services.analysis.title": "Технологический обзор",
+    "services.analysis.description": "Понятные обзоры технологических направлений и новых разработок.",
+    "services.publications.title": "Публикации и данные",
+    "services.publications.description": "Удобный доступ к научным материалам и открытой информации.",
+    "services.partnership.title": "Научное сотрудничество",
+    "services.partnership.description": "Поддержка обмена знаниями между исследователями и организациями.",
+    "services.disclaimer": "Перечень услуг — демонстрационный материал, а не реальное предложение или обещание.",
+    "process.eyebrow": "Простой процесс",
+    "process.title": "Как это работает?",
+    "process.intro": "Три простых шага от вопроса к интересующему направлению.",
+    "process.step1.title": "Выберите тему",
+    "process.step1.description": "Определите интересующий вас вопрос или научно-техническое направление.",
+    "process.step2.title": "Подготовьте сообщение",
+    "process.step2.description": "Изложите вопрос кратко и ясно.",
+    "process.step3.title": "Выберите следующий шаг",
+    "process.step3.description": "Выберите подходящее направление и продолжайте поиск.",
+    "news.eyebrow": "Будьте в курсе",
+    "news.title": "Последние новости",
+    "news.disclaimer": "Все публикации — примеры",
+    "news.topic.research": "ИССЛЕДОВАНИЯ",
+    "news.topic.technology": "ТЕХНОЛОГИИ",
+    "news.topic.partnership": "СОТРУДНИЧЕСТВО",
+    "news.sample": "Статья",
+    "news.one.title": "Поиск научных источников: эффективные подходы",
+    "news.one.description": "Пример заголовка и краткого описания материала о работе с научной информацией.",
+    "news.two.title": "Краткий обзор новых технологий",
+    "news.two.description": "Пример текста, просто объясняющего технические новшества.",
+    "news.three.title": "Развитие научных идей через сотрудничество",
+    "news.three.description": "Пример новости о сотрудничестве специалистов.",
+    "news.ask": "Узнать подробнее",
+    "faq.eyebrow": "Остались вопросы?",
+    "faq.title": "Часто задаваемые<br><span>вопросы.</span>",
+    "faq.intro": "Краткие советы для начала исследования.",
+    "faq.more": "Задать другой вопрос",
+    "faq.one.question": "Как искать научные источники?",
+    "faq.one.answer": "Определите тему, подберите ключевые слова, проверьте автора и дату.",
+    "faq.two.question": "Какие направления освещаются?",
+    "faq.two.answer": "Научная информация, технологические обзоры, публикации и сотрудничество.",
+    "faq.three.question": "С чего начинается сотрудничество?",
+    "faq.three.answer": "С общей цели и ясно изложенной идеи.",
+    "faq.four.question": "Как отправить вопрос?",
+    "faq.four.answer": "Заполните форму ниже. Пока она только проверяет поля и ничего не отправляет.",
+    "contact.eyebrow": "Связаться с нами",
+    "contact.title": "Остался вопрос?<br><span>Напишите его.</span>",
+    "contact.intro": "Поделитесь вопросами и предложениями.",
+    "contact.notice": "Форма пока не отправляет и не сохраняет сообщения.",
+    "form.name": "Ваше имя",
+    "form.name.placeholder": "Имя и фамилия",
+    "form.email": "Электронная почта",
+    "form.email.placeholder": "you@example.com",
+    "form.topic": "Тема обращения",
+    "form.topic.placeholder": "Выберите тему",
+    "form.topic.other": "Другой вопрос",
+    "form.message": "Сообщение",
+    "form.message.placeholder": "Кратко опишите ваш вопрос",
+    "form.hint": "Введите не менее 10 символов.",
+    "form.submit": "Проверить поля",
+    "form.status": "Поля заполнены верно. Демоформа не отправляет и не сохраняет сообщения.",
+    "footer.top": "Наверх",
+    "footer.copyright": "© 2026 · Учебный проект",
+    "footer.language": "Версия на узбекском, английском и русском",
+    "footer.brand.aria": "Вернуться к началу страницы"
+  }
+};
+
+const languageButtons = Array.from(document.querySelectorAll("[data-language]"));
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-navigation");
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+
+const translatePage = (language) => {
+  const dictionary = translations[language];
+  if (!dictionary) return;
+
+  document.documentElement.lang = language;
+  try { localStorage.setItem("language", language); } catch {}
+  document.title = dictionary["meta.title"];
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const value = dictionary[element.dataset.i18n];
+    if (value !== undefined) element.textContent = value;
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nHtml];
+    if (value !== undefined) element.innerHTML = value;
+  });
+
+  document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nContent];
+    if (value !== undefined) element.setAttribute("content", value);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nPlaceholder];
+    if (value !== undefined) element.setAttribute("placeholder", value);
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nAria];
+    if (value !== undefined) element.setAttribute("aria-label", value);
+  });
+
+  document.querySelectorAll(".footer-brand").forEach((element) => {
+    element.setAttribute("aria-label", dictionary["footer.brand.aria"]);
+  });
+
+  if (menuToggle) {
+    const menuKey = menuToggle.getAttribute("aria-expanded") === "true" ? "menu.close" : "menu.open";
+    menuToggle.setAttribute("aria-label", dictionary[menuKey]);
+  }
+
+  languageButtons.forEach((button) => {
+    const isActive = button.dataset.language === language;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+
+  if (formStatus) formStatus.textContent = "";
+};
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => translatePage(button.dataset.language));
+});
+
+if (menuToggle && navigation) {
+  const closeMenu = () => {
+    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", translations[document.documentElement.lang]["menu.open"]);
+    navigation.classList.remove("is-open");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", translations[document.documentElement.lang][isOpen ? "menu.open" : "menu.close"]);
+    navigation.classList.toggle("is-open", !isOpen);
+  });
+
+  navigation.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !navigation.contains(event.target) && !menuToggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+    }
+  });
+}
+
+if (contactForm instanceof HTMLFormElement && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    // Faqat bo‘sh joylardan iborat matnni qabul qilmaymiz
+    for (const field of [contactForm.elements.namedItem("name"), contactForm.elements.namedItem("message")]) {
+      field.value = field.value.trim();
+      field.setCustomValidity(field.value.length < field.minLength ? translations[document.documentElement.lang]["form.short"] : "");
+    }
+    if (!contactForm.reportValidity()) return;
+    formStatus.textContent = translations[document.documentElement.lang]["form.status"];
+  });
+
+  contactForm.addEventListener("input", (event) => {
+    event.target.setCustomValidity("");
+    formStatus.textContent = "";
+  });
+
+  contactForm.addEventListener("change", () => {
+    formStatus.textContent = "";
+  });
+}
+
+try {
+  const saved = localStorage.getItem("language");
+  if (saved) translatePage(saved);
+} catch {}
+</script>
+</body>
+</html>
